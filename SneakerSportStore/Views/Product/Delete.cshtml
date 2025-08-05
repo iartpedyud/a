@@ -1,0 +1,130 @@
+﻿@model SneakerSportStore.Models.ProductFireBaseKey
+
+@{
+    ViewBag.Title = "Xóa sản phẩm";
+}
+
+<style>
+    .delete-container {
+        max-width: 500px;
+        margin: 40px auto;
+        padding: 30px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .delete-header {
+        color: #2b2b2b;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        text-align: center;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .form-group {
+        background: #f9fafb;
+        margin: 15px 0 22px 0;
+        padding: 16px 22px 9px 22px;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px #0001;
+        font-size: 1.12rem;
+    }
+
+    label {
+        font-weight: 600;
+        color: #2b3342;
+        margin-bottom: 2px;
+        display: block;
+        font-size: 1.05em;
+    }
+
+    strong {
+        color: #263049;
+        letter-spacing: 0.01em;
+        font-size: 1.05em;
+    }
+
+    .btn {
+        border: none;
+        border-radius: 7px;
+        padding: 8px 25px;
+        font-size: 1.05rem;
+        margin-right: 16px;
+        box-shadow: 0 1px 4px #0001;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background .14s, color .15s;
+    }
+
+    .btn-danger {
+        background: #ef4444;
+        color: #fff;
+    }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+            color: #fff;
+        }
+
+    .btn-secondary {
+        background: #cbd5e1;
+        color: #222;
+    }
+
+        .btn-secondary:hover {
+            background: #64748b;
+            color: #fff;
+        }
+
+    .btn-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 25px;
+    }
+</style>
+
+<div class="delete-container">
+    <h2 class="delete-header">Xóa sản phẩm</h2>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @using (Html.BeginForm("DeleteConfirmed", "Product", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.GiayId)
+
+        <div class="form-group">
+            <label>ID Sản phẩm:</label>
+            <strong>@Model.GiayId</strong>
+        </div>
+        <div class="form-group">
+            <label>Tên Giày:</label>
+            <strong>@Model.TenGiay</strong>
+        </div>
+        <div class="form-group">
+            <label>Giá:</label>
+            <strong>@String.Format("{0:N0}", Model.Gia) VND</strong>
+        </div>
+        <div class="form-group">
+            <label>Mô Tả:</label>
+            <strong>@Model.MoTa</strong>
+        </div>
+        <div class="form-group">
+            <label>Số Lượng:</label>
+            <strong>@Model.SoLuongTon</strong>
+        </div>
+
+        <div class="btn-container">
+            <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+            <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy bỏ</a>
+        </div>
+    }
+</div>

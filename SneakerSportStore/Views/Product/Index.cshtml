@@ -1,0 +1,219 @@
+﻿@model List<SneakerSportStore.Models.ProductFireBaseKey>
+@{
+    ViewBag.Title = "Danh sách sản phẩm";
+}
+
+<style>
+    .product-index-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 25px;
+    }
+
+    .product-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .product-title {
+        color: #2b2b2b;
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .btn-add {
+        background: linear-gradient(135deg, #4a90e2, #5e60ce);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+    }
+
+        .btn-add i {
+            margin-right: 8px;
+        }
+
+        .btn-add:hover {
+            background: linear-gradient(135deg, #3a7bc8, #4d4fce);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(74, 144, 226, 0.3);
+        }
+
+    .table-container {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .product-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .product-table th {
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            color: white;
+            padding: 15px 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .product-table td {
+            padding: 12px 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .product-table tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+
+        .product-table tr:hover {
+            background-color: #f0f7ff;
+        }
+
+    .product-image {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid #e5e7eb;
+    }
+
+    .btn-action {
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 14px;
+        font-weight: 500;
+        margin-right: 5px;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-edit {
+        background: #f59e0b;
+        color: #fff;
+    }
+
+        .btn-edit:hover {
+            background: #d97706;
+        }
+
+    .btn-delete {
+        background: #ef4444;
+        color: #fff;
+    }
+
+        .btn-delete:hover {
+            background: #dc2626;
+        }
+
+    .empty-message {
+        text-align: center;
+        padding: 40px;
+        color: #6b7280;
+        font-size: 18px;
+    }
+
+    .alert {
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+    }
+
+    .alert-success {
+        background: linear-gradient(135deg, #43e97b, #38f9d7);
+        color: white;
+    }
+
+    .alert-danger {
+        background: linear-gradient(135deg, #ff5858, #f09819);
+        color: white;
+    }
+</style>
+
+<div class="product-index-container">
+    <div class="product-header">
+        <h2 class="product-title">Danh sách sản phẩm</h2>
+        <a href="@Url.Action("Create", "Product")" class="btn-add">
+            <i class="fas fa-plus"></i> Thêm sản phẩm
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="table-container">
+        @if (Model != null && Model.Any())
+        {
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>Tên giày</th>
+                        <th>Giá</th>
+                        <th>Mô tả</th>
+                        <th>Hình ảnh</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.TenGiay</td>
+                            <td>@String.Format("{0:N0}", item.Gia) VNĐ</td>
+                            <td>@(item.MoTa != null && item.MoTa.Length > 50 ? item.MoTa.Substring(0, 50) + "..." : item.MoTa)</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(item.HinhAnh))
+                                {
+                                    <img src="@item.HinhAnh" alt="Ảnh giày" class="product-image" />
+                                }
+                                else
+                                {
+                                    <span>Không có ảnh</span>
+                                }
+                            </td>
+                            <td>
+                                <a href="@Url.Action("Edit", "Product", new { id = item.GiayId })" class="btn-action btn-edit">
+                                    <i class="fas fa-edit"></i> Sửa
+                                </a>
+                                <a href="@Url.Action("Delete", "Product", new { id = item.GiayId })" class="btn-action btn-delete" onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?');">
+                                    <i class="fas fa-trash"></i> Xóa
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="empty-message">
+                <i class="fas fa-box-open" style="font-size: 48px; margin-bottom: 15px;"></i>
+                <p>Không có sản phẩm nào</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+}
